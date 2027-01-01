@@ -1,340 +1,40 @@
-
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Animal World - International</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Animaux &amp; Équipements : le guide des animaux et de leurs besoins</title>
+<meta name="description" content="Produits, comparatifs et guides pour chiens, chats, oiseaux, poissons, chevaux et plus.">
+<link rel="canonical" href="https://VOTRE-SITE.netlify.app/">
 
-<style>
-:root {
-  --green: #123D2B;
-  --light-green: #287A4B;
-  --orange: #F59E0B;
-  --white: #FFFFFF;
-}
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  color: #202820;
-  background: #F5F7F5;
-}
-
-header {
-  background: var(--green);
-  color: white;
-  padding: 18px 5%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-
-.logo {
-  font-size: 23px;
-  font-weight: bold;
-}
-
-nav {
-  display: flex;
-  gap: 18px;
-  flex-wrap: wrap;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  font-weight: 600;
-}
-
-select {
-  padding: 10px;
-  border-radius: 8px;
-  border: none;
-  cursor: pointer;
-}
-
-main {
-  text-align: center;
-  padding: 65px 20px;
-}
-
-h1 {
-  color: var(--green);
-  font-size: clamp(28px, 5vw, 48px);
-}
-
-p { line-height: 1.7; }
-
-.btn {
-  display: inline-block;
-  background: var(--orange);
-  color: #202820;
-  padding: 14px 25px;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: bold;
-  margin-top: 15px;
-}
-
-.categories {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 15px;
-  padding: 25px 5%;
-}
-
-.category {
-  background: white;
-  padding: 25px 12px;
-  text-align: center;
-  border-radius: 12px;
-  font-weight: bold;
-}
-</style>
+<link rel="stylesheet" href="./assets/css/style.css">
+<script defer src="./assets/js/core.js"></script>
+<script defer src="./assets/js/app.js"></script>
 </head>
-
-<body>
-
-<header>
-  <div class="logo">🐾 Animal World</div>
-
-  <nav>
-    <a href="#" data-i18n="home">Home</a>
-    <a href="#" data-i18n="dogs">Dogs</a>
-    <a href="#" data-i18n="cats">Cats</a>
-    <a href="#" data-i18n="products">Products</a>
-    <a href="#" data-i18n="guides">Guides</a>
-  </nav>
-
-  <select id="language" aria-label="Choose language">
-    <option value="en">🇬🇧 English</option>
-    <option value="fr">🇫🇷 Français</option>
-    <option value="zh-CN">🇨🇳 中文简体</option>
-    <option value="zh-TW">🇹🇼 中文繁體</option>
-    <option value="ja">🇯🇵 日本語</option>
-    <option value="es">🇪🇸 Español</option>
-    <option value="de">🇩🇪 Deutsch</option>
-    <option value="it">🇮🇹 Italiano</option>
-    <option value="pt">🇵🇹 Português</option>
-    <option value="pt-BR">🇧🇷 Português brasileiro</option>
-    <option value="ar">🇸🇦 العربية</option>
-    <option value="ru">🇷🇺 Русский</option>
-    <option value="ko">🇰🇷 한국어</option>
-    <option value="nl">🇳🇱 Nederlands</option>
-    <option value="tr">🇹🇷 Türkçe</option>
-    <option value="hi">🇮🇳 हिन्दी</option>
-  </select>
-</header>
-
-<main>
-  <h1 data-i18n="title">
-    Everything for Animals
-  </h1>
-
-  <p data-i18n="description">
-    Discover, Compare & Care.
-  </p>
-
-  <a href="#categories" class="btn" data-i18n="discover">
-    Discover Products
-  </a>
+<body data-page="home">
+<header class="site"><div class="wrap">
+  <div class="bar">
+    <a class="brand" href="/" data-i18n="siteName">Animaux &amp; Équipements</a>
+    <div class="selects">
+      <select id="market-select" aria-label="Boutique"></select>
+      <select id="lang-select" aria-label="Langue"></select>
+    </div>
+  </div>
+  <nav class="cats" id="nav-cats" aria-label="Catégories"></nav>
+</div></header>
+<main class="wrap">
+<div class="hero"><h1 data-i18n="siteName"></h1><p data-i18n="tagline"></p>
+<input id="search" type="search" data-i18n-placeholder="searchPlaceholder" aria-label="Recherche"></div>
+<section><h2 data-i18n="featured"></h2><div id="featured" class="grid"></div></section>
+<section><h2 data-i18n="nav.categories"></h2><div id="categories" class="grid"></div></section>
+<section><h2 data-i18n="latestGuides"></h2><div id="latest" class="grid"></div></section>
+<section><div id="results" class="grid"></div></section>
+<p id="load-error" class="muted" role="alert"></p>
 </main>
-
-<section class="categories" id="categories">
-  <div class="category" data-i18n="dogs">Dogs</div>
-  <div class="category" data-i18n="cats">Cats</div>
-  <div class="category" data-i18n="birds">Birds</div>
-  <div class="category" data-i18n="fish">Fish & Aquariums</div>
-  <div class="category" data-i18n="farm">Farm Animals</div>
-  <div class="category" data-i18n="machines">Animal Machines</div>
-</section>
-
-<script>
-const translations = {
-  en: {
-    home:"Home", dogs:"Dogs", cats:"Cats",
-    products:"Products", guides:"Buying Guides",
-    title:"Everything for Animals",
-    description:"Discover, Compare & Care.",
-    discover:"Discover Products",
-    birds:"Birds", fish:"Fish & Aquariums",
-    farm:"Farm Animals", machines:"Animal Machines"
-  },
-  fr: {
-    home:"Accueil", dogs:"Chiens", cats:"Chats",
-    products:"Produits", guides:"Guides d'achat",
-    title:"Tout pour les animaux",
-    description:"Découvrez, comparez et prenez soin.",
-    discover:"Découvrir les produits",
-    birds:"Oiseaux", fish:"Poissons et aquariums",
-    farm:"Animaux de ferme", machines:"Machines animalières"
-  },
-  "zh-CN": {
-    home:"首页", dogs:"狗", cats:"猫",
-    products:"产品", guides:"购买指南",
-    title:"动物所需的一切",
-    description:"发现、比较和关爱动物。",
-    discover:"探索产品",
-    birds:"鸟类", fish:"鱼类和水族箱",
-    farm:"农场动物", machines:"动物设备"
-  },
-  "zh-TW": {
-    home:"首頁", dogs:"狗", cats:"貓",
-    products:"產品", guides:"購買指南",
-    title:"動物所需的一切",
-    description:"探索、比較和關愛動物。",
-    discover:"探索產品",
-    birds:"鳥類", fish:"魚類和水族箱",
-    farm:"農場動物", machines:"動物設備"
-  },
-  ja: {
-    home:"ホーム", dogs:"犬", cats:"猫",
-    products:"商品", guides:"購入ガイド",
-    title:"動物のためのすべて",
-    description:"発見、比較、そしてケア。",
-    discover:"商品を見る",
-    birds:"鳥", fish:"魚と水族館",
-    farm:"家畜", machines:"動物用機械"
-  },
-  es: {
-    home:"Inicio", dogs:"Perros", cats:"Gatos",
-    products:"Productos", guides:"Guías de compra",
-    title:"Todo para los animales",
-    description:"Descubre, compara y cuida.",
-    discover:"Descubrir productos",
-    birds:"Aves", fish:"Peces y acuarios",
-    farm:"Animales de granja", machines:"Máquinas para animales"
-  },
-  de: {
-    home:"Startseite", dogs:"Hunde", cats:"Katzen",
-    products:"Produkte", guides:"Kaufberatung",
-    title:"Alles für Tiere",
-    description:"Entdecken, vergleichen und pflegen.",
-    discover:"Produkte entdecken",
-    birds:"Vögel", fish:"Fische und Aquarien",
-    farm:"Nutztiere", machines:"Tiermaschinen"
-  },
-  it: {
-    home:"Home", dogs:"Cani", cats:"Gatti",
-    products:"Prodotti", guides:"Guide all'acquisto",
-    title:"Tutto per gli animali",
-    description:"Scopri, confronta e prenditi cura.",
-    discover:"Scopri i prodotti",
-    birds:"Uccelli", fish:"Pesci e acquari",
-    farm:"Animali da fattoria", machines:"Macchine per animali"
-  },
-  pt: {
-    home:"Início", dogs:"Cães", cats:"Gatos",
-    products:"Produtos", guides:"Guias de compra",
-    title:"Tudo para os animais",
-    description:"Descubra, compare e cuide.",
-    discover:"Descobrir produtos",
-    birds:"Pássaros", fish:"Peixes e aquários",
-    farm:"Animais de fazenda", machines:"Máquinas para animais"
-  },
-  "pt-BR": {
-    home:"Início", dogs:"Cachorros", cats:"Gatos",
-    products:"Produtos", guides:"Guias de compra",
-    title:"Tudo para os animais",
-    description:"Descubra, compare e cuide.",
-    discover:"Conhecer produtos",
-    birds:"Aves", fish:"Peixes e aquários",
-    farm:"Animais de fazenda", machines:"Máquinas para animais"
-  },
-  ar: {
-    home:"الرئيسية", dogs:"الكلاب", cats:"القطط",
-    products:"المنتجات", guides:"أدلة الشراء",
-    title:"كل شيء للحيوانات",
-    description:"اكتشف وقارن واعتنِ بالحيوانات.",
-    discover:"اكتشف المنتجات",
-    birds:"الطيور", fish:"الأسماك وأحواض السمك",
-    farm:"حيوانات المزرعة", machines:"معدات الحيوانات"
-  },
-  ru: {
-    home:"Главная", dogs:"Собаки", cats:"Кошки",
-    products:"Товары", guides:"Руководства",
-    title:"Всё для животных",
-    description:"Открывайте, сравнивайте и заботьтесь.",
-    discover:"Смотреть товары",
-    birds:"Птицы", fish:"Рыбы и аквариумы",
-    farm:"Фермерские животные", machines:"Оборудование"
-  },
-  ko: {
-    home:"홈", dogs:"강아지", cats:"고양이",
-    products:"제품", guides:"구매 가이드",
-    title:"동물을 위한 모든 것",
-    description:"발견하고 비교하고 돌보세요.",
-    discover:"제품 둘러보기",
-    birds:"새", fish:"물고기와 수족관",
-    farm:"농장 동물", machines:"동물 장비"
-  },
-  nl: {
-    home:"Home", dogs:"Honden", cats:"Katten",
-    products:"Producten", guides:"Koopgidsen",
-    title:"Alles voor dieren",
-    description:"Ontdek, vergelijk en verzorg.",
-    discover:"Producten ontdekken",
-    birds:"Vogels", fish:"Vissen en aquaria",
-    farm:"Boerderijdieren", machines:"Dierenmachines"
-  },
-  tr: {
-    home:"Ana Sayfa", dogs:"Köpekler", cats:"Kediler",
-    products:"Ürünler", guides:"Satın Alma Rehberleri",
-    title:"Hayvanlar için Her Şey",
-    description:"Keşfet, karşılaştır ve ilgilen.",
-    discover:"Ürünleri keşfet",
-    birds:"Kuşlar", fish:"Balıklar ve akvaryumlar",
-    farm:"Çiftlik hayvanları", machines:"Hayvan makineleri"
-  },
-  hi: {
-    home:"होम", dogs:"कुत्ते", cats:"बिल्लियाँ",
-    products:"उत्पाद", guides:"खरीदारी गाइड",
-    title:"जानवरों के लिए सब कुछ",
-    description:"खोजें, तुलना करें और देखभाल करें।",
-    discover:"उत्पाद देखें",
-    birds:"पक्षी", fish:"मछली और एक्वेरियम",
-    farm:"खेत के जानवर", machines:"पशु मशीनें"
-  }
-};
-
-const selector = document.getElementById("language");
-
-function changeLanguage(lang) {
-  const dictionary = translations[lang] || translations.en;
-
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-
-  document.querySelectorAll("[data-i18n]").forEach(element => {
-    const key = element.dataset.i18n;
-    if (dictionary[key]) {
-      element.textContent = dictionary[key];
-    }
-  });
-
-  selector.value = lang;
-  localStorage.setItem("animalWorldLanguage", lang);
-}
-
-const saved = localStorage.getItem("animalWorldLanguage");
-const browser = navigator.language;
-
-const supported = Object.keys(translations);
-const detected = supported.includes(browser)
-  ? browser
-  : supported.find(lang => lang.split("-")[0] === browser.split("-")[0]);
-
-changeLanguage(saved || detected || "en");
-
-selector.addEventListener("change", event => {
-  changeLanguage(event.target.value);
-});
-</script>
-
+<footer class="site"><div class="wrap">
+  <p id="market-note" class="muted"></p>
+  <p data-i18n="affiliateNotice"></p>
+  <p><a href="/legal/mentions.html">Mentions légales</a> · <a href="/legal/confidentialite.html">Confidentialité</a> · <a href="/legal/cookies.html">Cookies</a> · <a href="/legal/affiliation.html">Affiliation</a> · <a href="/guides.html">Guides</a></p>
+</div></footer>
 </body>
 </html>
